@@ -1,4 +1,6 @@
-FROM registry.access.redhat.com/ubi9/go-toolset:1.26 AS builder
+# This image also ships the builder's Go toolchain. Go 1.27.4 or newer
+# contains the cmd/go and linker security fixes (RHSA-2026:102586).
+FROM registry.access.redhat.com/ubi9/go-toolset:1.27 AS builder
 COPY --chown=1001:0 . /workspace
 
 WORKDIR /workspace/external-providers/go-external-provider
